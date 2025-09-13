@@ -1,0 +1,28 @@
+[project]
+name = "python-naver-land"
+version = "0.1.0"
+description = "Reverse engineering practice: Naver Land motel/office listing collector"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [ { name = "auto" } ]
+dependencies = [
+    "requests>=2.31.0",
+    "playwright>=1.45.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+naver-land = "naver_land.cli:main"

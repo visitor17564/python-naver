@@ -1,0 +1,69 @@
+=== Unique Endpoints ===
+/api/articles/clusters  count=8  params=[areaMax,areaMin,bottomLat,cortarNo,leftLon,priceMax,priceMin,priceType,realEstateType,rentPriceMax,rentPriceMin,rightLon,sameAddressGroup,showArticle,tag,topLat,tradeType,zoom]
+/api/cortars  count=4  params=[centerLat,centerLon,zoom]
+/api/developmentplan/road/list  count=3  params=[bottomLat,leftLon,rightLon,topLat,zoom]
+/api/developmentplan/rail/list  count=3  params=[bottomLat,leftLon,rightLon,topLat,zoom]
+/api/developmentplan/jigu/list  count=3  params=[bottomLat,leftLon,rightLon,topLat,zoom]
+/api/articles  count=2  params=[areaMax,areaMin,cortarNo,order,page,priceMax,priceMin,priceType,realEstateType,rentPriceMax,rentPriceMin,sameAddressGroup,showArticle,tag,tradeType]
+/api/interests/articles  count=2  params=[bottomLat,leftLon,realEstateType,rightLon,topLat,zoom]
+/complexes  count=1  params=[]
+/api/complexes/single-markers/2.0  count=1  params=[areaMax,areaMin,bottomLat,cortarNo,isPresale,leftLon,priceMax,priceMin,priceType,realEstateType,rentPriceMax,rentPriceMin,rightLon,sameAddressGroup,showArticle,tag,topLat,zoom]
+/offices  count=1  params=[a,ad,b,e,ms]
+/gfp/v1  count=1  params=[an,br,c,iv,ivt,nt,p,rui,sa,sn,sv,u,uct,xdid]
+/api/developmentplan/station/list  count=1  params=[bottomLat,leftLon,rightLon,topLat,zoom]
+
+=== Top Query Parameters ===
+zoom: 25
+leftLon: 21
+rightLon: 21
+topLat: 21
+bottomLat: 21
+realEstateType: 13
+cortarNo: 11
+priceType: 11
+tag: 11
+rentPriceMin: 11
+rentPriceMax: 11
+priceMin: 11
+priceMax: 11
+areaMin: 11
+areaMax: 11
+showArticle: 11
+sameAddressGroup: 11
+tradeType: 10
+centerLat: 4
+centerLon: 4
+order: 2
+page: 2
+isPresale: 1
+ms: 1
+a: 1
+b: 1
+e: 1
+ad: 1
+u: 1
+xdid: 1
+p: 1
+an: 1
+uct: 1
+c: 1
+sn: 1
+sv: 1
+nt: 1
+iv: 1
+ivt: 1
+sa: 1
+rui: 1
+br: 1
+
+=== JSON Samples (truncated) ===
+--- /api/developmentplan/road/list ---
+[]
+--- /api/developmentplan/rail/list ---
+[]
+--- /api/developmentplan/jigu/list ---
+[]
+--- /api/cortars ---
+{"cortarVertexLists":[[[37.3828587,127.1130386],[37.3783323,127.1091115],[37.3710169,127.1173217],[37.3692266,127.1201103],[37.3651659,127.1245924],[37.3643738,127.1236365],[37.3634244,127.1231433],[37.3634652,127.1245173],[37.3633519,127.1248574],[37.3627877,127.1253369],[37.3624329,127.1268922],[37.3618835,127.1272035],[37.3612516,127.1279951],[37.3609701,127.1288895],[37.3604102,127.1294782],[37.360388,127.1299125],[37.3594386,127.131114],[37.3594048,127.13171],[37.359247,127.132082],[37.3593558,127.1332534],[37.3590946,127.1336216],[37.3582947,127.1342138],[37.3579083,127.1348313],[37.3565
+--- /api/complexes/single-markers/2.0 ---
+[{"markerId":"114261","markerType":"COMPLEX","latitude":37.357608,"longitude":127.116983,"complexName":"피더하우스(실버주택)","realEstateTypeCode":"APT","realEstateTypeName":"아파트","completionYearMonth":"200502","totalDongCount":1,"totalHouseholdCount":161,"floorAreaRatio":148,"minDealUnitPrice":2291,"maxDealUnitPrice":2291,"minLeaseUnitPrice":2030,"maxLeaseUnitPrice":2030,"minLeaseRate":88,"maxLeaseRate":88,"minArea":"57.44","maxArea":"57.44","minDealPrice":39500,"maxDealPrice":39500,"minLeasePrice":35000,"maxLeasePrice":35000,"minRentPrice":0,"maxRentPrice":0,"minShortTermRentPrice":0,"maxShortTermRen

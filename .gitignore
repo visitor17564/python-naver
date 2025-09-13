@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+.venv/
+venv/
+ENV/
+
+# Editor
+.vscode/
+
+# Playwright / HAR artifacts
+*.har
+playwright-report/
+test-results/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

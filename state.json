@@ -1,0 +1,270 @@
+{
+  "cookies": [
+    {
+      "name": "nhn.realestate.article.rlet_type_cd",
+      "value": "A01",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1758333752.869362,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "nhn.realestate.article.trade_type_cd",
+      "value": "\"\"",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1758333752.869445,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "nhn.realestate.article.ipaddress_city",
+      "value": "4100000000",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1758333752.86947,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "JSESSIONID",
+      "value": "66FA04391D422E35EA62C53BC52167EA",
+      "domain": "land.naver.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_fwb",
+      "value": "57ySGGhwdRd9LN3nscfG6q.1757728952924",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1792288952.924112,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "wcs_bt",
+      "value": "60717a12f2b3c8:1757728952",
+      "domain": "land.naver.com",
+      "path": "/",
+      "expires": 1792288952.925261,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "NWB",
+      "value": "e643321fac06cd6426c3398d15970ae9.1757728952076",
+      "domain": ".wcs.naver.com",
+      "path": "/",
+      "expires": 1792288952.947679,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "NWB_LEGACY",
+      "value": "e643321fac06cd6426c3398d15970ae9.1757728952076",
+      "domain": ".wcs.naver.com",
+      "path": "/",
+      "expires": 1792288952.947722,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "landHomeFlashUseYn",
+      "value": "Y",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1762912953,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "NAC",
+      "value": "VKC6Bwgf6bLSB",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1792288953.099497,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "NACT",
+      "value": "1",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1757815353.111811,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "NNB",
+      "value": "K5DPOONY2DCGQ",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1792288954.67143,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "SRT30",
+      "value": "1757728952",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1757730754.671485,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "SRT5",
+      "value": "1757728952",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1757729254.671505,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "REALESTATE",
+      "value": "Sat%20Sep%2013%202025%2011%3A02%3A33%20GMT%2B0900%20(Korean%20Standard%20Time)",
+      "domain": "new.land.naver.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "PROP_TEST_KEY",
+      "value": "1757728953429.a2e68453f4f7daa22da8202a331d20cf5d926924d65f0bd88c65041a0fdc5639",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1760320954.30262,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "PROP_TEST_ID",
+      "value": "177f2d5d8f5e034ab61b8fe8db2162ab0feec7daae17d2e9abe75194b163c2d4",
+      "domain": ".land.naver.com",
+      "path": "/",
+      "expires": 1760320954.302637,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_fwb",
+      "value": "57ySGGhwdRd9LN3nscfG6q.1757728952924",
+      "domain": ".new.land.naver.com",
+      "path": "/",
+      "expires": 1792288954.574883,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "BUC",
+      "value": "u7aThtGzKZeehH1rsTKhDjy54gtCNtCdaBJm2mLV7n4=",
+      "domain": ".naver.com",
+      "path": "/",
+      "expires": 1792288954.671522,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://new.land.naver.com",
+      "localStorage": [
+        {
+          "name": "c_priceType",
+          "value": "RETAIL"
+        },
+        {
+          "name": "c_prefix",
+          "value": "c_"
+        },
+        {
+          "name": "glad_loader_policy_info",
+          "value": "{\"regDate\":\"2025-09-13T02:02:34.415Z\",\"data\":{\"versionInfo\":{\"policyVersion\":\"250909.02\",\"loaderVersion\":\"1.5.2\",\"sdkVersion\":\"3.4.2\"},\"sdkInfo\":{\"latestRatio\":1,\"config\":{}},\"sentryInfo\":{\"enableSentry\":false,\"config\":{\"sampleRate\":0.001}}}}"
+        },
+        {
+          "name": "__mantle_tile_meta_data",
+          "value": "{\"tileTypes\":[\"basic\",\"satellite\",\"terrain\",\"dbasic\"],\"versions\":{\"basic\":\"1757657667\",\"satellite\":\"1757657667\",\"terrain\":\"1757657667\",\"dbasic\":\"1757657667\"},\"isFailed\":false,\"version\":\"1757657667\",\"tilejson\":\"2.1.0\",\"scheme\":\"xyz\",\"name\":\"\",\"minzoom\":0,\"maxzoom\":21,\"format\":\"png\",\"center\":[127.929498,36.607695,7],\"bounds\":[-180,-85.051128779807,180,85.051128779807],\"attribution\":\"\",\"basic\":{\"tilejson\":\"2.1.0\",\"name\":\"\",\"attribution\":\"\",\"scheme\":\"xyz\",\"minzoom\":0,\"maxzoom\":21,\"version\":\"1757657667\",\"bounds\":[-180,-85.051128779807,180,85.051128779807],\"format\":\"png\",\"center\":[127.929498,36.607695,7],\"tiles\":[\"https://map.pstatic.net/nrb/styles/basic/1757657667/{z}/{x}/{y}@2x.png\"]},\"satellite\":{\"tilejson\":\"2.1.0\",\"name\":\"\",\"attribution\":\"\",\"scheme\":\"xyz\",\"minzoom\":0,\"maxzoom\":21,\"version\":\"1757657667\",\"bounds\":[-180,-85.051128779807,180,85.051128779807],\"format\":\"png\",\"center\":[127.929498,36.607695,7],\"tiles\":[\"https://map.pstatic.net/nrb/styles/satellite/1757657667/{z}/{x}/{y}@2x.png\"]},\"terrain\":{\"tilejson\":\"2.1.0\",\"name\":\"\",\"attribution\":\"\",\"scheme\":\"xyz\",\"minzoom\":0,\"maxzoom\":21,\"version\":\"1757657667\",\"bounds\":[-180,-85.051128779807,180,85.051128779807],\"format\":\"png\",\"center\":[127.929498,36.607695,7],\"tiles\":[\"https://map.pstatic.net/nrb/styles/terrain/1757657667/{z}/{x}/{y}@2x.png\"]},\"dbasic\":{\"tilejson\":\"2.1.0\",\"name\":\"\",\"attribution\":\"\",\"scheme\":\"xyz\",\"minzoom\":0,\"maxzoom\":21,\"version\":\"1757657667\",\"bounds\":[-180,-85.051128779807,180,85.051128779807],\"format\":\"png\",\"center\":[127.929498,36.607695,7],\"tiles\":[\"https://map.pstatic.net/nrb/styles/dbasic/1757657667/{z}/{x}/{y}@2x.png\"]}}"
+        },
+        {
+          "name": "centerLongitude",
+          "value": "127.105399"
+        },
+        {
+          "name": "c_addOptions",
+          "value": ""
+        },
+        {
+          "name": "c_tradTypeOptions",
+          "value": ""
+        },
+        {
+          "name": "c_directions",
+          "value": ""
+        },
+        {
+          "name": "centerLatitude",
+          "value": "37.3595704"
+        },
+        {
+          "name": "c_realEstateType",
+          "value": "APT:ABYG:JGC:PRE"
+        },
+        {
+          "name": "zoom",
+          "value": "16"
+        },
+        {
+          "name": "c_tradeType",
+          "value": ""
+        },
+        {
+          "name": "NA_NACC",
+          "value": "VKC6Bwgf6bLSB"
+        }
+      ]
+    },
+    {
+      "origin": "https://land.naver.com",
+      "localStorage": [
+        {
+          "name": "glad_loader_policy_info",
+          "value": "{\"regDate\":\"2025-09-13T02:02:32.922Z\",\"data\":{\"versionInfo\":{\"policyVersion\":\"250909.02\",\"loaderVersion\":\"1.5.2\",\"sdkVersion\":\"3.4.2\"},\"sdkInfo\":{\"latestRatio\":1,\"config\":{}},\"sentryInfo\":{\"enableSentry\":false,\"config\":{\"sampleRate\":0.001}}}}"
+        },
+        {
+          "name": "NA_NACC",
+          "value": "VKC6Bwgf6bLSB"
+        },
+        {
+          "name": "gfp_uuid_iv",
+          "value": "5235af34-c73c-477d-838b-4d0a277d39ba"
+        }
+      ]
+    }
+  ]
+}
