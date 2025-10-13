@@ -1,5 +1,8 @@
 import csv
 import json
+import os
+import subprocess
+import sys
 import threading
 import time
 import random
@@ -13,6 +16,141 @@ from tkinter import ttk, messagebox
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError  # type: ignore
 
 CSV_PATH_DEFAULT = 'tx_cd_adrs_202509140147.csv'
+
+def get_resource_path(relative_path: str) -> str:
+    """PyInstaller EXE 환경에서 번들된 리소스 파일 경로 반환"""
+    try:
+        # PyInstaller로 빌드된 EXE에서는 _MEIPASS에 리소스가 압축 해제됨
+        base_path = sys._MEIPASS
+    except AttributeError:
+        # 일반 Python 환경에서는 현재 디렉토리 사용
+        base_path = os.path.abspath(".")
+    
+    return os.path.join(base_path, relative_path)
+
+def is_exe_environment() -> bool:
+    """PyInstaller로 빌드된 EXE 환경인지 확인"""
+    return getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS')
+
+def get_browser_executable_path() -> Optional[str]:
+    """EXE 환경에서 사용할 브라우저 경로 찾기"""
+    if not is_exe_environment():
+        return None
+    
+    # 시스템에 설치된 Chrome/Chromium 찾기
+    possible_paths = [
+        # Chrome 사용자 설치
+        os.path.expanduser(r'~\AppData\Local\Google\Chrome\Application\chrome.exe'),
+        # Chrome 시스템 전체 설치
+        r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+        r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+        # Edge (Chromium 기반)
+        r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+        # Playwright 사용자 설치 경로
+        os.path.expanduser(r'~\AppData\Local\ms-playwright\chromium-*\chrome-win\chrome.exe'),
+    ]
+    
+    for path_pattern in possible_paths:
+        if '*' in path_pattern:
+            # glob 패턴 처리
+            import glob
+            matches = glob.glob(path_pattern)
+            if matches:
+                return matches[0]
+        elif os.path.isfile(path_pattern):
+            return path_pattern
+    
+    return None
+
+def check_playwright_browser() -> bool:
+    """Playwright 브라우저(chromium) 설치 여부 확인"""
+    try:
+        with sync_playwright() as p:
+            # EXE 환경에서는 시스템 브라우저 사용
+            if is_exe_environment():
+                exe_path = get_browser_executable_path()
+                if exe_path:
+                    browser = p.chromium.launch(headless=True, executable_path=exe_path)
+                    browser.close()
+                    return True
+                else:
+                    return False
+            else:
+                # 일반 환경에서는 Playwright 기본 브라우저 사용
+                browser = p.chromium.launch(headless=True)
+                browser.close()
+                return True
+    except Exception:
+        return False
+
+def install_playwright_browser() -> bool:
+    """Playwright 브라우저 자동 설치"""
+    try:
+        # EXE 환경에서는 시스템 브라우저 사용 방식 안내
+        if is_exe_environment():
+            # 시스템 브라우저 찾기
+            exe_path = get_browser_executable_path()
+            if exe_path:
+                return True  # 이미 사용가능한 브라우저 있음
+            else:
+                return False  # 시스템 브라우저 없음
+        
+        # 일반 환경에서는 Playwright 브라우저 설치
+        result = subprocess.run(
+            [sys.executable, '-m', 'playwright', 'install', 'chromium'],
+            capture_output=True,
+            text=True,
+            timeout=300  # 5분 타임아웃
+        )
+        return result.returncode == 0
+    except Exception:
+        return False
+
+def show_browser_install_dialog() -> bool:
+    """브라우저 설치 안내 다이얼로그"""
+    if is_exe_environment():
+        # EXE 환경: 시스템 브라우저 설치 안내
+        msg = (
+            "네이버랜드 수집기를 사용하려면 브라우저가 필요합니다.\n\n"
+            "현재 Chrome 또는 Edge 브라우저가 설치되지 않았습니다.\n\n"
+            "아래 사이트에서 Chrome을 다운로드하여 설치해주세요:\n"
+            "https://www.google.com/chrome\n\n"
+            "또는 이미 설치된 Edge 브라우저를 사용할 수도 있습니다.\n\n"
+            "브라우저 설치 후 프로그램을 다시 시작해주세요."
+        )
+        messagebox.showinfo('브라우저 설치 필요', msg)
+        return False
+    else:
+        # 일반 환경: Playwright 브라우저 자동 설치
+        msg = (
+            "네이버랜드 수집기를 사용하려면 브라우저가 필요합니다.\n\n"
+            "자동으로 설치하시겠습니까?\n\n"
+            "• 예: 자동 설치 (약 2-3분 소요)\n"
+            "• 아니오: 수동 설치 안내"
+        )
+        return messagebox.askyesno('브라우저 설치 필요', msg)
+
+def show_manual_install_guide():
+    """수동 설치 안내"""
+    if is_exe_environment():
+        # EXE 환경: 시스템 브라우저 설치 안내
+        msg = (
+            "브라우저 설치 안내:\n\n"
+            "1. Chrome 브라우저 다운로드:\n"
+            "   https://www.google.com/chrome\n\n"
+            "2. Chrome 설치 후 프로그램 다시 시작\n\n"
+            "또는 Microsoft Edge 브라우저도 사용 가능합니다."
+        )
+    else:
+        # 일반 환경: Playwright 브라우저 설치 안내
+        msg = (
+            "브라우저를 수동으로 설치해주세요:\n\n"
+            "1. PowerShell 또는 명령프롬프트 실행\n"
+            "2. 다음 명령 실행:\n"
+            "   python -m playwright install chromium\n\n"
+            "3. 설치 완료 후 프로그램 재시작"
+        )
+    messagebox.showinfo('수동 설치 안내', msg)
 
 @dataclass
 class DongRow:
@@ -30,7 +168,11 @@ class DongRow:
 def load_hierarchy(csv_path: str) -> Tuple[Dict[str, Dict[str, List[DongRow]]], Dict[str, DongRow]]:
     hierarchy: Dict[str, Dict[str, List[DongRow]]] = {}
     by_pnu: Dict[str, DongRow] = {}
-    with open(csv_path, newline='', encoding='utf-8') as f:
+    
+    # PyInstaller EXE 환경에서 올바른 리소스 경로 사용
+    resolved_path = get_resource_path(csv_path)
+    
+    with open(resolved_path, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         for row in reader:
             si_nm = row['si_nm'].strip()
@@ -61,7 +203,20 @@ class CollectorGUI:
         self.master = master
         self.master.title('Naver Land 모텔 수집기')
         self.csv_path = csv_path
-        self.hierarchy, self.by_pnu = load_hierarchy(csv_path)
+        
+        # PyInstaller EXE 환경에서 올바른 CSV 경로 사용
+        try:
+            self.hierarchy, self.by_pnu = load_hierarchy(csv_path)
+        except FileNotFoundError:
+            # CSV 파일을 찾을 수 없으면 기본 샘플 데이터로 대체
+            messagebox.showerror(
+                '파일 오류',
+                f'CSV 데이터 파일을 찾을 수 없습니다: {csv_path}\n\n'
+                f'프로그램과 같은 위치에 {CSV_PATH_DEFAULT} 파일이 있는지 확인해주세요.'
+            )
+            # 비어있는 기본 데이터로 초기화
+            self.hierarchy = {}
+            self.by_pnu = {}
 
         self.frame = ttk.Frame(master, padding=8)
         self.frame.pack(fill='both', expand=True)
@@ -127,6 +282,76 @@ class CollectorGUI:
         self.collect_thread: Optional[threading.Thread] = None
 
         self.populate_si()
+        
+        # 브라우저 설치 상태 체크 (UI 초기화 후)
+        self.check_and_install_browser()
+
+    def check_and_install_browser(self):
+        """브라우저 설치 상태 체크 및 자동 설치"""
+        if is_exe_environment():
+            self.log_append('[브라우저] EXE 환경: 시스템 브라우저 사용 모드')
+            exe_path = get_browser_executable_path()
+            if exe_path:
+                self.log_append(f'[브라우저] 브라우저 발견: {exe_path} ✅')
+            else:
+                self.log_append('[브라우저] 사용가능한 브라우저를 찾을 수 없음 ⚠️')
+                show_manual_install_guide()
+                return
+        
+        if check_playwright_browser():
+            if not is_exe_environment():
+                self.log_append('[브라우저] Chromium 설치 확인됨 ✅')
+            return
+        
+        self.log_append('[브라우저] Chromium이 설치되지 않음 ⚠️')
+        
+        # 설치 확인 다이얼로그
+        if show_browser_install_dialog():
+            self.log_append('[브라우저] 자동 설치 시작...')
+            self.master.update()  # UI 업데이트
+            
+            # 진행 상태 표시
+            self.status_var.set('브라우저 설치 중... (2-3분 소요)')
+            self.collect_btn['state'] = 'disabled'
+            self.master.update()
+            
+            # 백그라운드에서 설치
+            install_thread = threading.Thread(
+                target=self._install_browser_worker,
+                daemon=True
+            )
+            install_thread.start()
+        else:
+            show_manual_install_guide()
+            self.log_append('[브라우저] 수동 설치 안내 표시')
+    
+    def _install_browser_worker(self):
+        """브라우저 설치 워커 스레드"""
+        try:
+            success = install_playwright_browser()
+            
+            # UI 스레드에서 업데이트
+            self.master.after(0, self._on_browser_install_complete, success)
+        except Exception as e:
+            self.master.after(0, self._on_browser_install_complete, False, str(e))
+    
+    def _on_browser_install_complete(self, success: bool, error: str = ''):
+        """브라우저 설치 완료 콜백"""
+        self.collect_btn['state'] = 'normal'
+        self.status_var.set('준비')
+        
+        if success:
+            self.log_append('[브라우저] 설치 완료! ✅')
+            messagebox.showinfo('설치 완료', '브라우저 설치가 완료되었습니다.\n이제 수집을 시작할 수 있습니다.')
+        else:
+            self.log_append(f'[브라우저] 설치 실패: {error}')
+            msg = (
+                f'자동 설치에 실패했습니다.\n\n'
+                f'오류: {error}\n\n'
+                f'수동으로 설치해주세요:\n'
+                f'python -m playwright install chromium'
+            )
+            messagebox.showerror('설치 실패', msg)
 
     # Hierarchy population
     def populate_si(self):
@@ -244,10 +469,23 @@ class CollectorGUI:
 
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(
-                    headless=False,
-                    args=['--disable-blink-features=AutomationControlled']
-                )
+                # EXE 환경에서 브라우저 실행 옵션 설정
+                launch_options = {
+                    'headless': False,
+                    'args': ['--disable-blink-features=AutomationControlled']
+                }
+                
+                if is_exe_environment():
+                    exe_path = get_browser_executable_path()
+                    if exe_path:
+                        launch_options['executable_path'] = exe_path
+                        debug_log(f'EXE 환경: 브라우저 경로 = {exe_path}')
+                    else:
+                        self.log_append('[FATAL] EXE 환경에서 사용가능한 브라우저를 찾을 수 없습니다.')
+                        self.log_append('[INFO] Chrome 또는 Edge 브라우저를 설치해주세요.')
+                        return
+                
+                browser = p.chromium.launch(**launch_options)
                 context = browser.new_context(
                     viewport={'width': 1280, 'height': 880},
                     locale='ko-KR'

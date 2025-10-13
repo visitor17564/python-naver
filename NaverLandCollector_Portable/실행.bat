@@ -1,0 +1,3 @@
+@echo off
+echo NaverLand Collector 실행 중...
+start "" "NaverLandCollector.exe"
