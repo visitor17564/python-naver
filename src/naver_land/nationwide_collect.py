@@ -94,13 +94,27 @@ def collect_for_cortar(client: NaverLandClient, cortar_no: str, *, max_pages: Op
     total_pages = 0
     total_articles = 0
     while True:
-        data = client.list_articles(cortar_no=cortar_no, page=page)
+        try:
+            data = client.list_articles(cortar_no=cortar_no, page=page)
+        except KeyboardInterrupt:  # 상위로 이유 전달
+            return {
+                'cortarNo': cortar_no,
+                'stoppedPage': page,
+                'reason': 'interrupted'
+            }
         if not isinstance(data, dict) or 'articleList' not in data:
             # 실패: retry 여지? 여기선 최대 2회 간단 재시도
             retry_ok = False
             for _ in range(2):
                 safe_sleep(sleep_base)
-                data = client.list_articles(cortar_no=cortar_no, page=page)
+                try:
+                    data = client.list_articles(cortar_no=cortar_no, page=page)
+                except KeyboardInterrupt:
+                    return {
+                        'cortarNo': cortar_no,
+                        'stoppedPage': page,
+                        'reason': 'interrupted'
+                    }
                 if isinstance(data, dict) and 'articleList' in data:
                     retry_ok = True
                     break
@@ -134,7 +148,14 @@ def collect_for_cortar(client: NaverLandClient, cortar_no: str, *, max_pages: Op
                 'stoppedPage': page - 1,
                 'reason': 'max-pages'
             }
-        safe_sleep(sleep_base)
+        try:
+            safe_sleep(sleep_base)
+        except KeyboardInterrupt:
+            return {
+                'cortarNo': cortar_no,
+                'stoppedPage': page,
+                'reason': 'interrupted'
+            }
     return {
         'cortarNo': cortar_no,
         'pages': total_pages,
@@ -152,6 +173,7 @@ def main():
     ap.add_argument('--sleep', type=float, default=1.8, help='페이지 간 최소 sleep')
     ap.add_argument('--limit', type=int, default=0, help='테스트용 cortar 개수 제한 (0=무제한)')
     ap.add_argument('--verbose', action='store_true', help='진행 상황 콘솔 출력')
+    ap.add_argument('--checkpoint-pages', type=int, default=0, help='>0 이면 각 cortar 처리 후 누적 페이지 수가 배수일 때 강제 flush + checkpoint')
     args = ap.parse_args()
 
     client = NaverLandClient()
@@ -174,6 +196,7 @@ def main():
     article_ids: Set[str] = set()
 
     try:
+        accumulated_pages = 0
         for idx in range(start_index, len(cortar_list)):
             entry = cortar_list[idx]
             cortar_no = entry['cortarNo']
@@ -190,12 +213,27 @@ def main():
             else:
                 stats['processedCortars'] += 1
                 stats['totalArticles'] += result.get('articles', 0)
+                accumulated_pages += result.get('pages', 0)
             if args.verbose:
                 print(f"[checkpoint] idx={idx} cortar={cortar_no} reason={result.get('reason')}")
             # Flush interval
             if len(article_ids) >= args.flush_interval:
                 flush_unique_ids(article_ids)
                 article_ids.clear()
+                if args.verbose:
+                    print(f"[flush] unique ids flushed (interval >= {args.flush_interval})")
+
+            # checkpoint-pages 옵션 처리
+            if args.checkpoint_pages and accumulated_pages >= args.checkpoint_pages:
+                if args.verbose:
+                    print(f"[checkpoint-pages] accumulated_pages={accumulated_pages} >= {args.checkpoint_pages} -> flush + save")
+                flush_unique_ids(article_ids)
+                article_ids.clear()
+                accumulated_pages = 0
+                stats['lastUpdate'] = time.time()
+                save_stats(stats)
+                save_checkpoint({'index': idx + 1, 'cortarNo': cortar_no, 'note': 'checkpoint-pages'})
+                continue
             # Save stats + checkpoint
             stats['lastUpdate'] = time.time()
             save_stats(stats)

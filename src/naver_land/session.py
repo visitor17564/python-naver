@@ -164,8 +164,10 @@ class LandSession:
             attempt += 1
             start = time.time()
             try:
+                # kwargs 에 timeout 이 이미 포함될 수 있으므로 중복 전달 피하기
+                effective_timeout = kwargs.pop("timeout", 15)
                 resp = self.session.request(
-                    method, url, params=params, headers=final_headers, timeout=15, **kwargs
+                    method, url, params=params, headers=final_headers, timeout=effective_timeout, **kwargs
                 )
             except requests.RequestException:
                 if self.net_debug_enabled:

@@ -134,7 +134,15 @@ class NaverLandClient:
                         headers=self._json_headers(ref),
                         timeout=self.request_timeout,
                     )
-                except Exception:
+                except Exception as e:  # noqa: BLE001
+                    # 네트워크 레벨 예외 (연결/타임아웃 등) status_log 에도 남긴다.
+                    self.status_log.append({
+                        "url": url,
+                        "referer": ref,
+                        "status": "exception",
+                        "attempt": attempts,
+                        "error": str(e)[:200],
+                    })
                     if attempts >= self.max_retries:
                         break
                     continue
@@ -169,6 +177,19 @@ class NaverLandClient:
                     return resp.json()
                 except Exception as e:  # noqa: BLE001
                     log.warning("JSON parse error (%s) attempt=%s", e, attempts)
+                    # raw text snippet (앞부분) 추가 저장
+                    try:
+                        raw_snip = resp.text[:200]
+                    except Exception:  # noqa: BLE001
+                        raw_snip = None
+                    self.status_log.append({
+                        "url": url,
+                        "referer": ref,
+                        "status": resp.status_code,
+                        "attempt": attempts,
+                        "jsonParseError": str(e)[:120],
+                        "rawSnippet": raw_snip,
+                    })
                     if attempts >= self.max_retries:
                         break
             # 다음 referer 후보 시도

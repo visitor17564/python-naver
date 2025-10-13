@@ -26,3 +26,7 @@ where = ["src"]
 
 [project.scripts]
 naver-land = "naver_land.cli:main"
+nationwide-collect = "naver_land.nationwide_collect:main"
+browser-collect = "naver_land.browser_collect:main"
+interactive-collect = "naver_land.interactive_capture:main"
+gui-collect = "naver_land.gui_collect:main"
